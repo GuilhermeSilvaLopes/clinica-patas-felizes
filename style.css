@@ -35,7 +35,6 @@ body {
   margin: 0 auto;
 }
 
-/* Header */
 .header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -82,7 +81,6 @@ body {
   color: var(--primary);
 }
 
-/* Hero */
 .hero {
   background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
   color: #ffffff;
@@ -160,7 +158,6 @@ body {
   color: #f1f5f9;
 }
 
-/* Buttons */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.4rem;
@@ -205,7 +202,6 @@ body {
   color: #ffffff;
 }
 
-/* Sections */
 .section {
   padding: 4rem 0;
 }
@@ -229,12 +225,12 @@ body {
   color: var(--muted);
 }
 
-/* Filters & Cards */
 .filter-bar {
   display: flex;
   justify-content: center;
   gap: 0.75rem;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
 }
 
 .filter-btn {
@@ -304,7 +300,6 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* Form */
 .booking-form {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -362,6 +357,12 @@ select:focus {
   border-color: transparent;
 }
 
+input.input-error,
+select.input-error {
+  border-color: var(--danger);
+  background: #fef2f2;
+}
+
 .feedback {
   margin-bottom: 1rem;
   font-weight: 600;
@@ -381,7 +382,6 @@ select:focus {
   font-size: 1rem;
 }
 
-/* Table */
 .table-controls {
   display: flex;
   justify-content: space-between;
@@ -413,6 +413,7 @@ th,
 td {
   padding: 0.9rem 1rem;
   border-bottom: 1px solid var(--border);
+  vertical-align: top;
 }
 
 th {
@@ -435,7 +436,6 @@ th {
   color: #ffffff;
 }
 
-/* Footer */
 .footer {
   background: #0f172a;
   color: #cbd5e1;
