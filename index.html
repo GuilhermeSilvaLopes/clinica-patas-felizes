@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Veterinária Patas Felizes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">Patas<span>Felizes</span></a>
+      <nav class="nav">
+        <a href="#servicos">Procedimentos & Vacinas</a>
+        <a href="#equipe">Veterinários</a>
+        <a href="#agendamento">Agendar Consulta</a>
+        <a href="#painel">Registros do Sistema</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="badge">Atendimento Clínico & Emergencial</span>
+          <h1>Cuidado completo para cães, gatos e pets de estimação</h1>
+          <p>
+            Controle integrado de tutores, prontuários, vacinação, procedimentos e agendamentos 
+            em um só lugar. Agende o atendimento do seu pet com rapidez e segurança.
+          </p>
+          <div class="hero-actions">
+            <a href="#agendamento" class="btn btn-primary">Agendar Atendimento</a>
+            <a href="#servicos" class="btn btn-outline">Ver Procedimentos</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Resumo da Clínica</h3>
+          <ul class="stats-list">
+            <li><strong id="stat-tutores">5</strong><span>Tutores Cadastrados</span></li>
+            <li><strong id="stat-animais">8</strong><span>Pets Atendidos</span></li>
+            <li><strong>3</strong><span>Especialidades</span></li>
+            <li><strong>100%</strong><span>Controle de Vacinas</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Procedimentos e Vacinas -->
+    <section id="servicos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Catálogo de Procedimentos e Vacinas</h2>
+          <p>Valores de referência e imunizações disponíveis na clínica</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="procedimento">Procedimentos</button>
+          <button class="filter-btn" data-filter="vacina">Vacinas</button>
+        </div>
+
+        <div id="catalogo-grid" class="cards-grid">
+          <!-- Preenchido via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipe Veterinária -->
+    <section id="equipe" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nossa Equipe Veterinária</h2>
+          <p>Profissionais registrados com CRMV ativo e atendimento especializado</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card vet-card">
+            <span class="tag">Clínica Geral</span>
+            <h3>Dr. Paulo Mendes</h3>
+            <p class="crmv">CRMV-DF 1234</p>
+            <p>Check-ups anuais, emergências clínicas e acompanhamento preventivo.</p>
+          </article>
+
+          <article class="card vet-card">
+            <span class="tag">Dermatologia</span>
+            <h3>Dra. Clara Souza</h3>
+            <p class="crmv">CRMV-DF 5678</p>
+            <p>Diagnóstico de alergias, otites, raspado de pele e cuidados dermatológicos.</p>
+          </article>
+
+          <article class="card vet-card">
+            <span class="tag">Cardiologia</span>
+            <h3>Dr. Rafael Lima</h3>
+            <p class="crmv">CRMV-GO 9012</p>
+            <p>Avaliação cardíaca, ecocardiograma e acompanhamento de sopros e arritmias.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de Cadastro e Agendamento -->
+    <section id="agendamento" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Cadastro e Agendamento de Consulta</h2>
+          <p>Preencha os dados do tutor, do animal e escolha o horário desejado</p>
+        </div>
+
+        <form id="form-agendamento" class="booking-form" novalidate>
+          <fieldset>
+            <legend>1. Dados do Tutor</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tutor-nome">Nome completo *</label>
+                <input type="text" id="tutor-nome" required placeholder="Ex: Ana Lima">
+              </div>
+              <div class="form-group">
+                <label for="tutor-cpf">CPF (11 dígitos) *</label>
+                <input type="text" id="tutor-cpf" maxlength="11" required placeholder="Somente números">
+              </div>
+              <div class="form-group">
+                <label for="tutor-telefone">Telefone *</label>
+                <input type="tel" id="tutor-telefone" required placeholder="61988881111">
+              </div>
+              <div class="form-group">
+                <label for="tutor-email">E-mail</label>
+                <input type="email" id="tutor-email" placeholder="ana.lima@email.com">
+              </div>
+              <div class="form-group">
+                <label for="tutor-cep">CEP (8 dígitos) *</label>
+                <input type="text" id="tutor-cep" maxlength="8" required placeholder="70200001">
+              </div>
+              <div class="form-group">
+                <label for="tutor-endereco">Endereço *</label>
+                <input type="text" id="tutor-endereco" required placeholder="Rua, número, bairro, cidade-UF">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Dados do Animal</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="animal-nome">Nome do pet *</label>
+                <input type="text" id="animal-nome" required placeholder="Ex: Thor">
+              </div>
+              <div class="form-group">
+                <label for="animal-especie">Espécie *</label>
+                <select id="animal-especie" required>
+                  <option value="">Selecione...</option>
+                  <option value="Cão">Cão</option>
+                  <option value="Gato">Gato</option>
+                  <option value="Coelho">Coelho</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="animal-raca">Raça (opcional)</label>
+                <select id="animal-raca">
+                  <option value="Sem raça definida">Sem raça definida (SRD)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="animal-peso">Peso atual (kg) *</label>
+                <input type="number" id="animal-peso" step="0.1" min="0.1" required placeholder="Ex: 12.5">
+              </div>
+              <div class="form-group">
+                <label for="animal-microchip">Microchip (opcional)</label>
+                <input type="text" id="animal-microchip" placeholder="Ex: MC-10009">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Dados da Consulta</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="consulta-vet">Veterinário *</label>
+                <select id="consulta-vet" required>
+                  <option value="Dr. Paulo Mendes">Dr. Paulo Mendes (Clínica Geral)</option>
+                  <option value="Dra. Clara Souza">Dra. Clara Souza (Dermatologia)</option>
+                  <option value="Dr. Rafael Lima">Dr. Rafael Lima (Cardiologia)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="consulta-data">Data e Hora *</label>
+                <input type="datetime-local" id="consulta-data" required>
+              </div>
+              <div class="form-group">
+                <label for="consulta-pagamento">Forma de Pagamento *</label>
+                <select id="consulta-pagamento" required>
+                  <option value="PIX">PIX</option>
+                  <option value="cartão">Cartão</option>
+                  <option value="dinheiro">Dinheiro</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="consulta-motivo">Motivo do atendimento *</label>
+                <input type="text" id="consulta-motivo" required placeholder="Ex: Check-up anual ou vacinação">
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="form-feedback" class="feedback" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Confirmar Agendamento</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tabela Dinâmica Integrada -->
+    <section id="painel" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Agendamentos & Consultas Registradas</h2>
+          <p>Visualização em tempo real dos registros salvos no navegador (simulação do banco SQLite)</p>
+        </div>
+
+        <div class="table-controls">
+          <input type="text" id="busca-registro" placeholder="Filtrar por tutor, pet ou veterinário...">
+          <button type="button" id="btn-limpar" class="btn btn-outline">Resetar Dados Iniciais</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Tutor (CPF)</th>
+                <th>Animal (Espécie / Raça)</th>
+                <th>Veterinário</th>
+                <th>Motivo</th>
+                <th>Pagamento</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-consultas">
+              <!-- Preenchido via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Clínica Veterinária Patas Felizes &copy; 2026 — Sistema de Gestão Clínica</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
