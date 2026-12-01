@@ -1,4 +1,3 @@
-// Catálogo sincronizado com as tabelas PROCEDIMENTO e VACINA do banco SQLite
 const catalogoItens = [
   {
     tipo: "procedimento",
@@ -51,20 +50,18 @@ const catalogoItens = [
   }
 ];
 
-// Compatibilidade entre Espécie e Raça (Regra de negócio do Requisito 2)
 const racasPorEspecie = {
   "Cão": ["Labrador", "Poodle", "Golden Retriever", "Sem raça definida"],
   "Gato": ["Siamês", "Persa", "Sem raça definida"],
   "Coelho": ["Mini Lop", "Sem raça definida"]
 };
 
-// Dados iniciais baseados na carga do script.sql
 const registrosIniciais = [
   {
     id: 1,
     dataHora: "2026-09-10T09:00",
     tutorNome: "Ana Lima",
-    tutorCpf: "11111111111",
+    tutorCpf: "111.111.111-11",
     animalNome: "Thor",
     especie: "Cão",
     raca: "Labrador",
@@ -77,7 +74,7 @@ const registrosIniciais = [
     id: 2,
     dataHora: "2026-09-12T10:30",
     tutorNome: "Carlos Silva",
-    tutorCpf: "22222222222",
+    tutorCpf: "222.222.222-22",
     animalNome: "Mimi",
     especie: "Gato",
     raca: "Siamês",
@@ -90,7 +87,7 @@ const registrosIniciais = [
     id: 3,
     dataHora: "2026-09-15T14:00",
     tutorNome: "Mariana Costa",
-    tutorCpf: "33333333333",
+    tutorCpf: "333.333.333-33",
     animalNome: "Max",
     especie: "Cão",
     raca: "Golden Retriever",
@@ -101,7 +98,86 @@ const registrosIniciais = [
   }
 ];
 
-const STORAGE_KEY = "patas_felizes_consultas";
+const STORAGE_KEY = "patas_felizes_consultas_v2";
+
+function apenasDigitos(valor) {
+  return (valor || "").replace(/\D/g, "");
+}
+
+function formatarCPF(valor) {
+  const d = apenasDigitos(valor).slice(0, 11);
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return `${d.slice(0, 3)}.${d.slice(3)}`;
+  if (d.length <= 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+  return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+}
+
+function formatarTelefone(valor) {
+  const d = apenasDigitos(valor).slice(0, 11);
+  if (d.length === 0) return "";
+  if (d.length <= 2) return `(${d}`;
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+}
+
+function formatarCEP(valor) {
+  const d = apenasDigitos(valor).slice(0, 8);
+  if (d.length <= 5) return d;
+  return `${d.slice(0, 5)}-${d.slice(5)}`;
+}
+
+function formatarDataHoraBR(isoLocal) {
+  if (!isoLocal || !isoLocal.includes("T")) return isoLocal || "";
+  const [dataParte, horaParte] = isoLocal.split("T");
+  const [ano, mes, dia] = dataParte.split("-");
+  const horaMinuto = (horaParte || "").slice(0, 5);
+  return `${dia}/${mes}/${ano} às ${horaMinuto}`;
+}
+
+function validarCPF(cpfFormatado) {
+  const cpf = apenasDigitos(cpfFormatado);
+  if (cpf.length !== 11) return false;
+  if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+  let soma = 0;
+  for (let i = 0; i < 9; i++) {
+    soma += parseInt(cpf.charAt(i), 10) * (10 - i);
+  }
+  let resto = (soma * 10) % 11;
+  if (resto === 10 || resto === 11) resto = 0;
+  if (resto !== parseInt(cpf.charAt(9), 10)) return false;
+
+  soma = 0;
+  for (let i = 0; i < 10; i++) {
+    soma += parseInt(cpf.charAt(i), 10) * (11 - i);
+  }
+  resto = (soma * 10) % 11;
+  if (resto === 10 || resto === 11) resto = 0;
+  return resto === parseInt(cpf.charAt(10), 10);
+}
+
+function validarEmail(email) {
+  if (!email) return true;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function limparDestaquesErro() {
+  document.querySelectorAll("#form-agendamento .input-error").forEach((el) => {
+    el.classList.remove("input-error");
+  });
+}
+
+function marcarErro(campoId, mensagem) {
+  const feedback = document.getElementById("form-feedback");
+  const campo = document.getElementById(campoId);
+  if (campo) {
+    campo.classList.add("input-error");
+    campo.focus();
+  }
+  feedback.textContent = mensagem;
+  feedback.className = "feedback error";
+}
 
 function carregarRegistros() {
   const salvos = localStorage.getItem(STORAGE_KEY);
@@ -112,7 +188,6 @@ function salvarRegistros(lista) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
 }
 
-// Renderiza cards de procedimentos e vacinas
 function renderizarCatalogo(filtro = "todos") {
   const grid = document.getElementById("catalogo-grid");
   grid.innerHTML = "";
@@ -137,7 +212,6 @@ function renderizarCatalogo(filtro = "todos") {
   });
 }
 
-// Renderiza tabela de consultas e atualiza contadores
 function renderizarTabela(textoBusca = "") {
   const tbody = document.getElementById("tabela-consultas");
   const registros = carregarRegistros();
@@ -146,6 +220,8 @@ function renderizarTabela(textoBusca = "") {
   const filtrados = registros.filter(
     (r) =>
       r.tutorNome.toLowerCase().includes(termo) ||
+      apenasDigitos(r.tutorCpf).includes(apenasDigitos(termo)) ||
+      r.tutorCpf.toLowerCase().includes(termo) ||
       r.animalNome.toLowerCase().includes(termo) ||
       r.veterinario.toLowerCase().includes(termo)
   );
@@ -158,11 +234,11 @@ function renderizarTabela(textoBusca = "") {
   }
 
   filtrados.forEach((item) => {
-    const dataFormatada = item.dataHora.replace("T", " ");
+    const cpfExibido = formatarCPF(item.tutorCpf);
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${dataFormatada}</td>
-      <td>${item.tutorNome}<br><small>${item.tutorCpf}</small></td>
+      <td>${formatarDataHoraBR(item.dataHora)}</td>
+      <td>${item.tutorNome}<br><small>${cpfExibido}</small></td>
       <td>${item.animalNome} (${item.especie} - ${item.raca})</td>
       <td>${item.veterinario}</td>
       <td>${item.motivo}</td>
@@ -174,13 +250,23 @@ function renderizarTabela(textoBusca = "") {
     tbody.appendChild(tr);
   });
 
-  // Atualiza estatísticas no topo da landing page
-  const cpfsUnicos = new Set(registros.map((r) => r.tutorCpf));
+  const cpfsUnicos = new Set(registros.map((r) => apenasDigitos(r.tutorCpf)));
   document.getElementById("stat-tutores").textContent = cpfsUnicos.size;
   document.getElementById("stat-animais").textContent = registros.length;
 }
 
-// Atualiza opções de raça conforme a espécie selecionada
+document.getElementById("tutor-cpf").addEventListener("input", (e) => {
+  e.target.value = formatarCPF(e.target.value);
+});
+
+document.getElementById("tutor-telefone").addEventListener("input", (e) => {
+  e.target.value = formatarTelefone(e.target.value);
+});
+
+document.getElementById("tutor-cep").addEventListener("input", (e) => {
+  e.target.value = formatarCEP(e.target.value);
+});
+
 document.getElementById("animal-especie").addEventListener("change", (e) => {
   const selectRaca = document.getElementById("animal-raca");
   const racas = racasPorEspecie[e.target.value] || ["Sem raça definida"];
@@ -194,7 +280,6 @@ document.getElementById("animal-especie").addEventListener("change", (e) => {
   });
 });
 
-// Filtros do catálogo
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -203,16 +288,18 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
-// Validação e envio do formulário aplicando as regras de negócio do SQLite
 document.getElementById("form-agendamento").addEventListener("submit", (e) => {
   e.preventDefault();
+  limparDestaquesErro();
   const feedback = document.getElementById("form-feedback");
   feedback.className = "feedback";
+  feedback.textContent = "";
 
   const tutorNome = document.getElementById("tutor-nome").value.trim();
-  const tutorCpf = document.getElementById("tutor-cpf").value.trim();
-  const tutorTelefone = document.getElementById("tutor-telefone").value.trim();
-  const tutorCep = document.getElementById("tutor-cep").value.trim();
+  const tutorCpf = formatarCPF(document.getElementById("tutor-cpf").value);
+  const telefoneDigits = apenasDigitos(document.getElementById("tutor-telefone").value);
+  const tutorEmail = document.getElementById("tutor-email").value.trim();
+  const cepDigits = apenasDigitos(document.getElementById("tutor-cep").value);
   const tutorEndereco = document.getElementById("tutor-endereco").value.trim();
 
   const animalNome = document.getElementById("animal-nome").value.trim();
@@ -226,50 +313,61 @@ document.getElementById("form-agendamento").addEventListener("submit", (e) => {
   const pagamento = document.getElementById("consulta-pagamento").value;
   const motivo = document.getElementById("consulta-motivo").value.trim();
 
-  if (!tutorNome || !tutorTelefone || !tutorEndereco || !animalNome || !especie || !dataHora || !motivo) {
-    feedback.textContent = "Preencha todos os campos obrigatórios (*).";
-    feedback.classList.add("error");
-    return;
+  if (tutorNome.length < 2) {
+    return marcarErro("tutor-nome", "Informe o nome completo do tutor.");
   }
 
-  // Regra CHECK (length(cpf) = 11)
-  if (!/^\d{11}$/.test(tutorCpf)) {
-    feedback.textContent = "O CPF deve conter exatamente 11 dígitos numéricos.";
-    feedback.classList.add("error");
-    return;
+  if (!validarCPF(tutorCpf)) {
+    return marcarErro("tutor-cpf", "CPF inválido. Digite um CPF válido no formato 000.000.000-00.");
   }
 
-  // Regra CHECK (length(cep) = 8)
-  if (!/^\d{8}$/.test(tutorCep)) {
-    feedback.textContent = "O CEP deve conter exatamente 8 dígitos numéricos.";
-    feedback.classList.add("error");
-    return;
+  if (telefoneDigits.length < 10 || telefoneDigits.length > 11) {
+    return marcarErro("tutor-telefone", "Telefone inválido. Informe DDD + número (10 ou 11 dígitos).");
   }
 
-  // Regra CHECK (peso_atual > 0)
+  if (!validarEmail(tutorEmail)) {
+    return marcarErro("tutor-email", "E-mail inválido. Verifique o endereço digitado.");
+  }
+
+  if (cepDigits.length !== 8) {
+    return marcarErro("tutor-cep", "CEP inválido. Digite os 8 dígitos numéricos (00000-000).");
+  }
+
+  if (tutorEndereco.length < 5) {
+    return marcarErro("tutor-endereco", "Informe o endereço completo do tutor.");
+  }
+
+  if (animalNome.length < 1) {
+    return marcarErro("animal-nome", "Informe o nome do animal.");
+  }
+
+  if (!especie) {
+    return marcarErro("animal-especie", "Selecione a espécie do animal.");
+  }
+
   if (isNaN(peso) || peso <= 0) {
-    feedback.textContent = "O peso do animal deve ser maior que zero.";
-    feedback.classList.add("error");
-    return;
+    return marcarErro("animal-peso", "O peso do animal deve ser maior que zero.");
+  }
+
+  if (!dataHora) {
+    return marcarErro("consulta-data", "Selecione a data e a hora da consulta.");
+  }
+
+  if (motivo.length < 3) {
+    return marcarErro("consulta-motivo", "Descreva o motivo do atendimento.");
   }
 
   const registros = carregarRegistros();
 
-  // Regra UNIQUE (microchip)
   if (microchip && registros.some((r) => r.microchip && r.microchip.toLowerCase() === microchip.toLowerCase())) {
-    feedback.textContent = "Erro de integridade: este número de microchip já está cadastrado.";
-    feedback.classList.add("error");
-    return;
+    return marcarErro("animal-microchip", "Erro de integridade: este número de microchip já está cadastrado.");
   }
 
-  // Regra UNIQUE (idveterinario, data_hora)
   const conflitoHorario = registros.some(
     (r) => r.veterinario === veterinario && r.dataHora === dataHora
   );
   if (conflitoHorario) {
-    feedback.textContent = `Conflito de agenda: ${veterinario} já possui consulta neste horário.`;
-    feedback.classList.add("error");
-    return;
+    return marcarErro("consulta-data", `Conflito de agenda: ${veterinario} já possui consulta neste horário.`);
   }
 
   const novoRegistro = {
@@ -291,11 +389,10 @@ document.getElementById("form-agendamento").addEventListener("submit", (e) => {
   renderizarTabela();
 
   feedback.textContent = "Agendamento e cadastro realizados com sucesso!";
-  feedback.classList.add("success");
+  feedback.className = "feedback success";
   e.target.reset();
 });
 
-// Exclusão de registro na tabela
 document.getElementById("tabela-consultas").addEventListener("click", (e) => {
   if (e.target.classList.contains("btn-delete")) {
     const id = Number(e.target.dataset.id);
@@ -305,18 +402,15 @@ document.getElementById("tabela-consultas").addEventListener("click", (e) => {
   }
 });
 
-// Busca em tempo real
 document.getElementById("busca-registro").addEventListener("input", (e) => {
   renderizarTabela(e.target.value);
 });
 
-// Resetar dados iniciais
 document.getElementById("btn-limpar").addEventListener("click", () => {
   salvarRegistros([...registrosIniciais]);
   document.getElementById("busca-registro").value = "";
   renderizarTabela();
 });
 
-// Inicialização
 renderizarCatalogo();
 renderizarTabela();
