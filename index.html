@@ -12,7 +12,7 @@
     <div class="container nav-container">
       <a href="#inicio" class="logo">Patas<span>Felizes</span></a>
       <nav class="nav">
-        <a href="#servicos">Procedimentos & Vacinas</a>
+        <a href="#servicos">Procedimentos &amp; Vacinas</a>
         <a href="#equipe">Veterinários</a>
         <a href="#agendamento">Agendar Consulta</a>
         <a href="#painel">Registros do Sistema</a>
@@ -21,14 +21,13 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <section id="inicio" class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <span class="badge">Atendimento Clínico & Emergencial</span>
+          <span class="badge">Atendimento Clínico &amp; Emergencial</span>
           <h1>Cuidado completo para cães, gatos e pets de estimação</h1>
           <p>
-            Controle integrado de tutores, prontuários, vacinação, procedimentos e agendamentos 
+            Controle integrado de tutores, prontuários, vacinação, procedimentos e agendamentos
             em um só lugar. Agende o atendimento do seu pet com rapidez e segurança.
           </p>
           <div class="hero-actions">
@@ -39,8 +38,8 @@
         <div class="hero-card">
           <h3>Resumo da Clínica</h3>
           <ul class="stats-list">
-            <li><strong id="stat-tutores">5</strong><span>Tutores Cadastrados</span></li>
-            <li><strong id="stat-animais">8</strong><span>Pets Atendidos</span></li>
+            <li><strong id="stat-tutores">3</strong><span>Tutores Cadastrados</span></li>
+            <li><strong id="stat-animais">3</strong><span>Pets Atendidos</span></li>
             <li><strong>3</strong><span>Especialidades</span></li>
             <li><strong>100%</strong><span>Controle de Vacinas</span></li>
           </ul>
@@ -48,7 +47,6 @@
       </div>
     </section>
 
-    <!-- Procedimentos e Vacinas -->
     <section id="servicos" class="section">
       <div class="container">
         <div class="section-header">
@@ -62,13 +60,10 @@
           <button class="filter-btn" data-filter="vacina">Vacinas</button>
         </div>
 
-        <div id="catalogo-grid" class="cards-grid">
-          <!-- Preenchido via JavaScript -->
-        </div>
+        <div id="catalogo-grid" class="cards-grid"></div>
       </div>
     </section>
 
-    <!-- Equipe Veterinária -->
     <section id="equipe" class="section section-alt">
       <div class="container">
         <div class="section-header">
@@ -101,7 +96,6 @@
       </div>
     </section>
 
-    <!-- Formulário de Cadastro e Agendamento -->
     <section id="agendamento" class="section">
       <div class="container">
         <div class="section-header">
@@ -118,20 +112,20 @@
                 <input type="text" id="tutor-nome" required placeholder="Ex: Ana Lima">
               </div>
               <div class="form-group">
-                <label for="tutor-cpf">CPF (11 dígitos) *</label>
-                <input type="text" id="tutor-cpf" maxlength="11" required placeholder="Somente números">
+                <label for="tutor-cpf">CPF *</label>
+                <input type="text" id="tutor-cpf" inputmode="numeric" maxlength="14" required placeholder="000.000.000-00">
               </div>
               <div class="form-group">
                 <label for="tutor-telefone">Telefone *</label>
-                <input type="tel" id="tutor-telefone" required placeholder="61988881111">
+                <input type="tel" id="tutor-telefone" inputmode="numeric" maxlength="15" required placeholder="(61) 98888-1111">
               </div>
               <div class="form-group">
                 <label for="tutor-email">E-mail</label>
                 <input type="email" id="tutor-email" placeholder="ana.lima@email.com">
               </div>
               <div class="form-group">
-                <label for="tutor-cep">CEP (8 dígitos) *</label>
-                <input type="text" id="tutor-cep" maxlength="8" required placeholder="70200001">
+                <label for="tutor-cep">CEP *</label>
+                <input type="text" id="tutor-cep" inputmode="numeric" maxlength="9" required placeholder="70200-001">
               </div>
               <div class="form-group">
                 <label for="tutor-endereco">Endereço *</label>
@@ -164,11 +158,11 @@
               </div>
               <div class="form-group">
                 <label for="animal-peso">Peso atual (kg) *</label>
-                <input type="number" id="animal-peso" step="0.1" min="0.1" required placeholder="Ex: 12.5">
+                <input type="number" id="animal-peso" step="0.1" min="0.1" max="200" required placeholder="Ex: 12.5">
               </div>
               <div class="form-group">
                 <label for="animal-microchip">Microchip (opcional)</label>
-                <input type="text" id="animal-microchip" placeholder="Ex: MC-10009">
+                <input type="text" id="animal-microchip" maxlength="50" placeholder="Ex: MC-10009">
               </div>
             </div>
           </fieldset>
@@ -210,16 +204,15 @@
       </div>
     </section>
 
-    <!-- Tabela Dinâmica Integrada -->
     <section id="painel" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Agendamentos & Consultas Registradas</h2>
+          <h2>Agendamentos &amp; Consultas Registradas</h2>
           <p>Visualização em tempo real dos registros salvos no navegador (simulação do banco SQLite)</p>
         </div>
 
         <div class="table-controls">
-          <input type="text" id="busca-registro" placeholder="Filtrar por tutor, pet ou veterinário...">
+          <input type="text" id="busca-registro" placeholder="Filtrar por tutor, CPF, pet ou veterinário...">
           <button type="button" id="btn-limpar" class="btn btn-outline">Resetar Dados Iniciais</button>
         </div>
 
@@ -236,9 +229,7 @@
                 <th>Ação</th>
               </tr>
             </thead>
-            <tbody id="tabela-consultas">
-              <!-- Preenchido via JavaScript -->
-            </tbody>
+            <tbody id="tabela-consultas"></tbody>
           </table>
         </div>
       </div>
